@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlashCards</title>
+</head>
+<body>
+
+<p id="progress">Card 1 to 5</p>
+<h2 id="question">What does HTTP stand for?</h2>
+<p id="answer" style="display: none;">HyperText Transfer Protocol</p>
+
+<button id="showBtn"> Show Answer</button>
+<button id="nextBtn"> Next </button>
+
+</body>
+<script>
+    
+//the 5 flashcard
+const cards = [
+    {question: "What does HTTP stand for?", answer:"HYperText Transfer Protocol"},
+    {question: "What status code means 'Not found'?", answer:"404"},
+    {question: "What does CSS stand for?", answer:"Cascading Style Sheets"},
+    {question: "What does DOM stand for?", answer:"Document Object Model"},
+    {question: "What Python library do we use for HTTP requests?", answer: "requests" }
+];
+//keep track on what card we are on
+let currentIndex = 0;
+
+function updateCard(){    
+    //update the screen with the new card's info
+    document.getElementById("progress").textContent = `Card ${currentIndex +1} of ${cards.length}`;
+    document.getElementById("question").textContent = cards[currentIndex].question;
+    document.getElementById("answer").textContent = cards[currentIndex].answer;
+    //hide the first answer
+    document.getElementById("answer").style.display = "none";
+}
+function nextCard() {
+    currentIndex = (currentIndex + 1) % cards.length;
+    updateCard();
+}
+
+function prevCard() {
+    currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+    updateCard();
+}
+function toggleAnswer() {
+    const answerEl = document.getElementById("answer");
+    answerEl.style.display = answerEl.style.display === "none" ? "block" : "none";
+}
+//show answer button
+document.getElementById("showBtn").addEventListener("click", toggleAnswer);
+//next button
+document.getElementById("nextBtn").addEventListener("click", nextCard);
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") {
+        // Go to next card
+        nextCard();
+    } else if (event.key === "ArrowLeft") {
+        // Go to previous card
+        prevCard();
+    } else if (event.key === " ") {
+        event.preventDefault();  // Prevent the spacebar from scrolling the page
+        // Toggle answer
+        toggleAnswer();
+    }
+});
+
+</script>
+</html>
